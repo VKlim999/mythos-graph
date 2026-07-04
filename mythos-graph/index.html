@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MythosGraph - Визуализация мифологических связей</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-content">
+                <h1><i class="fas fa-project-diagram"></i> МифоГраф</h1>
+                <p>Интерактивная визуализация сетей персонажей "Илиады" Гомера</p>
+            </div>
+            <div class="header-actions">
+                <!-- Простые кнопки для переключения тем -->
+                <button id="themeDarkBtn" class="btn-icon" title="Тёмная тема">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button id="themeLightBtn" class="btn-icon" title="Светлая тема">
+                    <i class="fas fa-sun"></i>
+                </button>
+                <button id="themeCustomBtn" class="btn-icon" title="Кастомная тема">
+                    <i class="fas fa-palette"></i>
+                </button>
+                <button id="exportBtn" class="btn-icon" title="Экспорт графа">
+                    <i class="fas fa-download"></i>
+                </button>
+                <button id="helpBtn" class="btn-icon" title="Справка">
+                    <i class="fas fa-question-circle"></i>
+                </button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="controls-panel">
+                <div class="panel-section">
+                    <h3><i class="fas fa-search"></i> Поиск</h3>
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Введите имя персонажа...">
+                        <button id="clearSearch" class="btn-clear" title="Очистить поиск">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3><i class="fas fa-filter"></i> Фильтры персонажей</h3>
+                    <div class="filter-group">
+                        <label class="filter-option">
+                            <input type="checkbox" class="type-filter" value="god" checked>
+                            <span class="filter-badge god"><i class="fas fa-crown"></i> Боги</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="type-filter" value="hero" checked>
+                            <span class="filter-badge hero"><i class="fas fa-shield-alt"></i> Герои</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="type-filter" value="mortal" checked>
+                            <span class="filter-badge mortal"><i class="fas fa-user"></i> Смертные</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="type-filter" value="nymph" checked>
+                            <span class="filter-badge nymph"><i class="fas fa-water"></i> Нимфы</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3><i class="fas fa-link"></i> Фильтры отношений</h3>
+                    <div class="filter-group">
+                        <label class="filter-option">
+                            <input type="checkbox" class="relation-filter" value="family" checked>
+                            <span class="relation-badge family"><i class="fas fa-home"></i> Семья</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="relation-filter" value="ally" checked>
+                            <span class="relation-badge ally"><i class="fas fa-handshake"></i> Союзники</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="relation-filter" value="enemy" checked>
+                            <span class="relation-badge enemy"><i class="fas fa-fist-raised"></i> Враги</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="relation-filter" value="lover" checked>
+                            <span class="relation-badge lover"><i class="fas fa-heart"></i> Любовь</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="relation-filter" value="rival" checked>
+                            <span class="relation-badge rival"><i class="fas fa-trophy"></i> Соперники</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="relation-filter" value="possession" checked>
+                            <span class="relation-badge" style="background: rgba(139, 69, 19, 0.1); color: #8B4513; border: 1px solid rgba(139, 69, 19, 0.3);">
+                                <i class="fas fa-gem"></i> Владение
+                            </span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="relation-filter" value="curse" checked>
+                            <span class="relation-badge" style="background: rgba(139, 0, 139, 0.1); color: #8B008B; border: 1px solid rgba(139, 0, 139, 0.3);">
+                                <i class="fas fa-skull-crossbones"></i> Проклятие
+                            </span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="relation-filter" value="creator" checked>
+                            <span class="relation-badge" style="background: rgba(47, 79, 79, 0.1); color: #2F4F4F; border: 1px solid rgba(47, 79, 79, 0.3);">
+                                <i class="fas fa-hammer"></i> Создатель
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3><i class="fas fa-chart-bar"></i> Анализ сети</h3>
+                    <div class="analysis-tools">
+                        <button id="findPathBtn" class="btn-analysis">
+                            <i class="fas fa-road"></i> Найти путь
+                        </button>
+                        <button id="metricsBtn" class="btn-analysis">
+                            <i class="fas fa-chart-line"></i> Метрики сети
+                        </button>
+                        <button id="resetViewBtn" class="btn-analysis">
+                            <i class="fas fa-sync-alt"></i> Сбросить вид
+                        </button>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3><i class="fas fa-info-circle"></i> Статистика</h3>
+                    <div class="stats-panel">
+                        <div class="stat-item">
+                            <span class="stat-label">Персонажи:</span>
+                            <span id="charCount" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Связи:</span>
+                            <span id="relationCount" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Плотность:</span>
+                            <span id="densityValue" class="stat-value">0.00</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Активных:</span>
+                            <span id="activeNodes" class="stat-value">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-section timeline-section">
+                    <h3><i class="fas fa-history"></i> Временная шкала</h3>
+                    <div class="timeline-controls">
+                        <input type="range" id="timelineSlider" min="1" max="7" value="1" step="1">
+                        <div class="timeline-labels">
+                            <span>Суд Париса</span>
+                            <span>Гнев Ахиллеса</span>
+                            <span>Подвиги Диомеда</span>
+                            <span>Создание доспехов</span>
+                            <span>Гибель Патрокла</span>
+                            <span>Поединок Ахиллеса и Гектора</span>
+                            <span>Троянский конь</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="visualization-area">
+                <div class="graph-header">
+                    <div class="graph-title">
+                        <h2>Сеть персонажей Троянской войны</h2>
+                        <p id="graphInfo">Загружено <span id="currentChars">0</span> персонажей, <span id="currentRels">0</span> связей</p>
+                    </div>
+                    <div class="graph-legend">
+                        <div class="legend-item">
+                            <span class="legend-color god"></span>
+                            <span>Боги</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color hero"></span>
+                            <span>Герои</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color mortal"></span>
+                            <span>Смертные</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color nymph"></span>
+                            <span>Нимфы</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="network-graph"></div>
+                
+                <div class="graph-controls">
+                    <button id="zoomInBtn" class="btn-control" title="Увеличить">
+                        <i class="fas fa-search-plus"></i>
+                    </button>
+                    <button id="zoomOutBtn" class="btn-control" title="Уменьшить">
+                        <i class="fas fa-search-minus"></i>
+                    </button>
+                    <button id="fitBtn" class="btn-control" title="Подогнать под экран">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                    <button id="togglePhysicsBtn" class="btn-control" title="Включить/выключить физику">
+                        <i class="fas fa-atom"></i>
+                    </button>
+                </div>
+            </main>
+        </div>
+
+        <footer class="app-footer">
+            <div class="footer-content">
+                <span>MythosGraph v1.0 • Образовательный проект по визуализации мифологии</span>
+                <span id="loadingStatus">Готово</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Модальные окна -->
+    <div id="characterModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <div id="pathFinderModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2><i class="fas fa-road"></i> Поиск пути между персонажами</h2>
+            <div class="path-finder">
+                <div class="path-selector">
+                    <label>От:</label>
+                    <select id="pathFrom">
+                        <option value="">Выберите персонажа...</option>
+                    </select>
+                </div>
+                <div class="path-selector">
+                    <label>До:</label>
+                    <select id="pathTo">
+                        <option value="">Выберите персонажа...</option>
+                    </select>
+                </div>
+                <button id="findPathButton" class="btn-primary">Найти путь</button>
+                <div id="pathResult" class="path-result"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="metricsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2><i class="fas fa-chart-line"></i> Метрики сети</h2>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <h3>Плотность сети</h3>
+                    <div class="metric-value" id="metricDensity">0.00</div>
+                    <p>Отношение реальных связей к возможным</p>
+                </div>
+                <div class="metric-card">
+                    <h3>Центральность</h3>
+                    <div class="metric-value" id="metricCentrality">-</div>
+                    <p>Самый связанный персонаж</p>
+                </div>
+                <div class="metric-card">
+                    <h3>Компоненты</h3>
+                    <div class="metric-value" id="metricComponents">0</div>
+                    <p>Количество связанных компонент</p>
+                </div>
+                <div class="metric-card">
+                    <h3>Средняя степень</h3>
+                    <div class="metric-value" id="metricAvgDegree">0.00</div>
+                    <p>Среднее количество связей на узел</p>
+                </div>
+            </div>
+            <div class="top-list">
+                <h3>Топ-5 самых связанных</h3>
+                <ol id="topConnectedList"></ol>
+            </div>
+        </div>
+    </div>
+
+    <div id="helpModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2><i class="fas fa-question-circle"></i> Справка по MythosGraph</h2>
+            <div class="help-content">
+                <h3>Основные возможности:</h3>
+                <ul>
+                    <li><strong>Клик по узлу</strong> - просмотр информации о персонаже</li>
+                    <li><strong>Drag & Drop</strong> - перемещение узлов мышью</li>
+                    <li><strong>Колесо мыши</strong> - масштабирование графа</li>
+                    <li><strong>Двойной клик на пустом месте</strong> - подгонка под экран</li>
+                </ul>
+                
+                <h3>Цветовая кодировка:</h3>
+                <div class="help-legend">
+                    <div class="legend-item">
+                        <span class="legend-color god"></span>
+                        <span><strong>Боги</strong> - золотой цвет</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color hero"></span>
+                        <span><strong>Герои</strong> - синий цвет</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color mortal"></span>
+                        <span><strong>Смертные</strong> - серый цвет</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color nymph"></span>
+                        <span><strong>Нимфы</strong> - бирюзовый цвет</span>
+                    </div>
+                </div>
+                
+                <h3>Типы связей:</h3>
+                <ul>
+                    <li><span class="relation-badge family">Семья</span> - родственные связи</li>
+                    <li><span class="relation-badge ally">Союзники</span> - военные и политические союзы</li>
+                    <li><span class="relation-badge enemy">Враги</span> - конфликты и противоборства</li>
+                    <li><span class="relation-badge lover">Любовь</span> - романтические отношения</li>
+                    <li><span class="relation-badge rival">Соперники</span> - спортивные и личные соперничества</li>
+                    <li><span style="color: #8B4513;">Владение</span> - отношения владельца и собственности</li>
+                    <li><span style="color: #8B008B;">Проклятие</span> - магические или божественные проклятия</li>
+                    <li><span style="color: #2F4F4F;">Создатель</span> - отношения творца и творения</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно настройки кастомной темы -->
+    <div id="customThemeModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2><i class="fas fa-sliders-h"></i> Настройка кастомной темы</h2>
+            <div class="theme-customizer">
+                <div class="theme-section">
+                    <h3>Цвета узлов</h3>
+                    <div class="color-picker-grid">
+                        <div class="color-picker-item">
+                            <label>Боги</label>
+                            <input type="color" id="colorGod" value="#FFB74D">
+                        </div>
+                        <div class="color-picker-item">
+                            <label>Герои</label>
+                            <input type="color" id="colorHero" value="#64B5F6">
+                        </div>
+                        <div class="color-picker-item">
+                            <label>Смертные</label>
+                            <input type="color" id="colorMortal" value="#90A4AE">
+                        </div>
+                        <div class="color-picker-item">
+                            <label>Нимфы</label>
+                            <input type="color" id="colorNymph" value="#4DB6AC">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="theme-section">
+                    <h3>Цвета связей</h3>
+                    <div class="color-picker-grid">
+                        <div class="color-picker-item">
+                            <label>Семья</label>
+                            <input type="color" id="colorFamily" value="#1E90FF">
+                        </div>
+                        <div class="color-picker-item">
+                            <label>Союзники</label>
+                            <input type="color" id="colorAlly" value="#32CD32">
+                        </div>
+                        <div class="color-picker-item">
+                            <label>Враги</label>
+                            <input type="color" id="colorEnemy" value="#FF4500">
+                        </div>
+                        <div class="color-picker-item">
+                            <label>Любовь</label>
+                            <input type="color" id="colorLover" value="#9370DB">
+                        </div>
+                        <div class="color-picker-item">
+                            <label>Соперники</label>
+                            <input type="color" id="colorRival" value="#FF8C00">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="theme-section">
+                    <h3>Фоновые цвета</h3>
+                    <div class="color-picker-grid">
+                        <div class="color-picker-item">
+                            <label>Основной фон</label>
+                            <input type="color" id="bgPrimary" value="#0a1929">
+                        </div>
+                        <div class="color-picker-item">
+                            <label>Вторичный фон</label>
+                            <input type="color" id="bgSecondary" value="#132f4c">
+                        </div>
+                        <div class="color-picker-item">
+                            <label>Третичный фон</label>
+                            <input type="color" id="bgTertiary" value="#173a5e">
+                        </div>
+                        <div class="color-picker-item">
+                            <label>Текст</label>
+                            <input type="color" id="textLight" value="#e0e0e0">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="theme-actions">
+                    <button id="applyCustomThemeBtn" class="btn-primary">
+                        <i class="fas fa-check"></i> Применить
+                    </button>
+                    <button id="resetCustomThemeBtn" class="btn-secondary">
+                        <i class="fas fa-undo"></i> Сбросить
+                    </button>
+                    <button id="saveThemePresetBtn" class="btn-secondary">
+                        <i class="fas fa-save"></i> Сохранить пресет
+                    </button>
+                </div>
+                
+                <div class="theme-presets">
+                    <h3>Сохранённые пресеты</h3>
+                    <div id="themePresetsList" class="presets-list">
+                        <!-- Сюда будут добавляться сохранённые пресеты -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Скрипты - правильный порядок -->
+    <script src="scripts/data.js"></script>
+    <script src="scripts/graph.js"></script>
+    <script src="scripts/theme.js"></script>
+    <script src="scripts/app.js"></script>
+</body>
+</html>

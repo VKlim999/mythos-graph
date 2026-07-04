@@ -1,0 +1,821 @@
+{
+  "characters": [
+    {
+      "id": "achilles",
+      "name": "Ахиллес",
+      "description": "Сын Пелея и Фетиды, величайший герой ахейцев. Обладал неистовой храбростью и был практически неуязвим, кроме пятки.",
+      "type": "hero",
+      "attributes": {
+        "side": "greeks",
+        "status": "immortal",
+        "importance": "high"
+      }
+    },
+    {
+      "id": "hector",
+      "name": "Гектор",
+      "description": "Старший сын Приама и Гекубы, предводитель троянцев. Храбрый воин и защитник Трои, погиб в поединке с Ахиллесом.",
+      "type": "hero",
+      "attributes": {
+        "side": "trojans",
+        "status": "mortal",
+        "importance": "high"
+      }
+    },
+    {
+      "id": "zeus",
+      "name": "Зевс",
+      "description": "Верховный бог-громовержец, царь богов Олимпа. Поддерживал нейтралитет в войне, но склонялся к помощи троянцам.",
+      "type": "god",
+      "attributes": {
+        "side": "neutral",
+        "domain": "sky_thunder",
+        "importance": "highest"
+      }
+    },
+    {
+      "id": "athena",
+      "name": "Афина",
+      "description": "Богиня мудрости, военной стратегии и справедливой войны. Активно поддерживала ахейцев, помогала Одиссею и Ахиллесу.",
+      "type": "god",
+      "attributes": {
+        "side": "greeks",
+        "domain": "wisdom_warfare",
+        "importance": "high"
+      }
+    },
+    {
+      "id": "apollo",
+      "name": "Аполлон",
+      "description": "Бог солнца, света, стрельбы из лука и искусств. Покровительствовал троянцам, наслал мор на ахейское войско.",
+      "type": "god",
+      "attributes": {
+        "side": "trojans",
+        "domain": "sun_archery",
+        "importance": "high"
+      }
+    },
+    {
+      "id": "agamemnon",
+      "name": "Агамемнон",
+      "description": "Царь Микен, верховный предводитель ахейского войска. Брат Менелая, из-за его ссоры с Ахиллесом ахейцы понесли большие потери.",
+      "type": "hero",
+      "attributes": {
+        "side": "greeks",
+        "status": "mortal",
+        "importance": "medium"
+      }
+    },
+    {
+      "id": "patroclus",
+      "name": "Патрокл",
+      "description": "Друг и спутник Ахиллеса. Погиб, надев доспехи Ахиллеса, что заставило Ахиллеса вернуться к битве.",
+      "type": "hero",
+      "attributes": {
+        "side": "greeks",
+        "status": "mortal",
+        "importance": "medium"
+      }
+    },
+    {
+      "id": "priam",
+      "name": "Приам",
+      "description": "Царь Трои, отец Гектора и многих других троянских героев. Проявил мужество, выпрашивая у Ахиллеса тело сына.",
+      "type": "mortal",
+      "attributes": {
+        "side": "trojans",
+        "status": "mortal",
+        "importance": "medium"
+      }
+    },
+    {
+      "id": "odysseus",
+      "name": "Одиссей",
+      "description": "Царь Итаки, хитроумный и изобретательный герой. Участник Троянской войны, автор идеи Троянского коня.",
+      "type": "hero",
+      "attributes": {
+        "side": "greeks",
+        "status": "mortal",
+        "importance": "high"
+      }
+    },
+    {
+      "id": "menelaus",
+      "name": "Менелай",
+      "description": "Царь Спарты, муж Елены. Из-за похищения Елены Парисом началась Троянская война. Храбрый воин, но уступал в славе другим героям.",
+      "type": "hero",
+      "attributes": {
+        "side": "greeks",
+        "status": "mortal",
+        "importance": "medium"
+      }
+    },
+    {
+      "id": "paris",
+      "name": "Парис",
+      "description": "Сын Приама, похититель Елены. Его решение присудить яблоко раздора Афродите привело к войне. Лучник, но не силен в ближнем бою.",
+      "type": "hero",
+      "attributes": {
+        "side": "trojans",
+        "status": "mortal",
+        "importance": "medium"
+      }
+    },
+    {
+      "id": "hera",
+      "name": "Гера",
+      "description": "Богиня брака и семьи, супруга Зевса. Активно поддерживала ахейцев, мстила троянцам за решение Париса.",
+      "type": "god",
+      "attributes": {
+        "side": "greeks",
+        "domain": "marriage_family",
+        "importance": "high"
+      }
+    },
+    {
+      "id": "aphrodite",
+      "name": "Афродита",
+      "description": "Богиня любви и красоты. Покровительствовала троянцам, особенно Парису, которому пообещала любовь Елены.",
+      "type": "god",
+      "attributes": {
+        "side": "trojans",
+        "domain": "love_beauty",
+        "importance": "medium"
+      }
+    },
+    {
+      "id": "poseidon",
+      "name": "Посейдон",
+      "description": "Бог морей и землетрясений. Вначале поддерживал ахейцев, но затем разгневался на них за осквернение храма.",
+      "type": "god",
+      "attributes": {
+        "side": "greeks",
+        "domain": "sea_earthquakes",
+        "importance": "high"
+      }
+    },
+    {
+      "id": "helen",
+      "name": "Елена Прекрасная",
+      "description": "Дочь Зевса и Леды, жена Менелая. Самая красивая женщина своего времени. Похищение Елены Парисом стало причиной Троянской войны.",
+      "type": "mortal",
+      "attributes": {
+        "side": "greeks",
+        "status": "mortal",
+        "importance": "high"
+      }
+    },
+    {
+      "id": "hephaestus",
+      "name": "Гефест",
+      "description": "Бог кузнечного ремесла, огня и вулканов. Хромой бог, создавший доспехи для Ахиллеса и другие чудесные изделия.",
+      "type": "god",
+      "attributes": {
+        "side": "greeks",
+        "domain": "forge_fire",
+        "importance": "medium"
+      }
+    },
+    {
+      "id": "artemis",
+      "name": "Артемида",
+      "description": "Богиня охоты, дикой природы и луны. Сестра Аполлона, также поддерживала троянцев.",
+      "type": "god",
+      "attributes": {
+        "side": "trojans",
+        "domain": "hunt_moon",
+        "importance": "medium"
+      }
+    },
+    {
+      "id": "ajax",
+      "name": "Аякс Великий",
+      "description": "Величайший герой ахейцев после Ахиллеса. Обладал огромной силой и храбростью, сражался с Гектором в поединке.",
+      "type": "hero",
+      "attributes": {
+        "side": "greeks",
+        "status": "mortal",
+        "importance": "medium"
+      }
+    },
+    {
+      "id": "briseis",
+      "name": "Брисеида",
+      "description": "Троянская пленница, принадлежавшая Ахиллесу. Конфликт из-за нее между Ахиллесом и Агамемноном привел к гневу Ахиллеса.",
+      "type": "mortal",
+      "attributes": {
+        "side": "trojans",
+        "status": "mortal",
+        "importance": "low"
+      }
+    },
+    {
+      "id": "nestor",
+      "name": "Нестор",
+      "description": "Царь Пилоса, самый мудрый и старейший из ахейских вождей. Его советы часто помогали ахейцам.",
+      "type": "hero",
+      "attributes": {
+        "side": "greeks",
+        "status": "mortal",
+        "importance": "medium"
+      }
+    },
+    {
+      "id": "diomedes",
+      "name": "Диомед",
+      "description": "Царь Аргоса, один из самых храбрых ахейских героев. Ранил богов Афродиту и Ареса в бою с помощью Афины.",
+      "type": "hero",
+      "attributes": {
+        "side": "greeks",
+        "status": "mortal",
+        "importance": "medium"
+      }
+    },
+    {
+      "id": "ares",
+      "name": "Арес",
+      "description": "Бог войны, кровожадный и жестокый. Поддерживал троянцев, но часто терпел неудачи в битвах.",
+      "type": "god",
+      "attributes": {
+        "side": "trojans",
+        "domain": "war_violence",
+        "importance": "medium"
+      }
+    },
+    {
+      "id": "hecuba",
+      "name": "Гекуба",
+      "description": "Царица Трои, жена Приама, мать Гектора, Париса и многих других троянских героев.",
+      "type": "mortal",
+      "attributes": {
+        "side": "trojans",
+        "status": "mortal",
+        "importance": "medium"
+      }
+    },
+    {
+      "id": "cassandra",
+      "name": "Кассандра",
+      "description": "Дочь Приама и Гекубы, пророчица, чьим предсказаниям никто не верил. Предсказала гибель Трои.",
+      "type": "mortal",
+      "attributes": {
+        "side": "trojans",
+        "status": "mortal",
+        "importance": "low"
+      }
+    },
+    {
+      "id": "thetis",
+      "name": "Фетида",
+      "description": "Морская нимфа, мать Ахиллеса. Умоляла Зевса помочь троянцам, чтобы вернуть честь сыну.",
+      "type": "nymph",
+      "attributes": {
+        "side": "greeks",
+        "status": "immortal",
+        "importance": "medium"
+      }
+    },
+    {
+      "id": "ajax_lesser",
+      "name": "Аякс Малый",
+      "description": "Царь Локриды, быстрый и ловкий воин. Отличался от Аякса Великого меньшими размерами, но большей скоростью.",
+      "type": "hero",
+      "attributes": {
+        "side": "greeks",
+        "status": "mortal",
+        "importance": "low"
+      }
+    },
+    {
+      "id": "sarpedon",
+      "name": "Сарпедон",
+      "description": "Сын Зевса и царь ликийцев, союзник троянцев. Погиб от руки Патрокла.",
+      "type": "hero",
+      "attributes": {
+        "side": "trojans",
+        "status": "mortal",
+        "importance": "medium"
+      }
+    },
+    {
+      "id": "andromache",
+      "name": "Андромаха",
+      "description": "Жена Гектора, дочь царя Кила. Известна своей преданностью мужу и трагической судьбой после падения Трои.",
+      "type": "mortal",
+      "attributes": {
+        "side": "trojans",
+        "status": "mortal",
+        "importance": "medium"
+      }
+    },
+    {
+      "id": "epeius",
+      "name": "Эпей",
+      "description": "Строитель Троянского коня, искусный мастер и воин. Победил в кулачном бою на играх в честь Патрокла.",
+      "type": "hero",
+      "attributes": {
+        "side": "greeks",
+        "status": "mortal",
+        "importance": "low"
+      }
+    },
+    {
+      "id": "pandarus",
+      "name": "Пандар",
+      "description": "Троянский лучник, нарушивший перемирие, выстрелив в Менелая. Был убит Диомедом.",
+      "type": "hero",
+      "attributes": {
+        "side": "trojans",
+        "status": "mortal",
+        "importance": "low"
+      }
+    },
+    {
+      "id": "aeneas",
+      "name": "Эней",
+      "description": "Сын Афродиты и Анхиза, троянский герой. Спасся из павшей Трои и стал предком римлян.",
+      "type": "hero",
+      "attributes": {
+        "side": "trojans",
+        "status": "mortal",
+        "importance": "medium"
+      }
+    },
+    {
+      "id": "glaukos",
+      "name": "Главк",
+      "description": "Царь ликийцев, союзник троянцев. Известен своим обменом доспехами с Диомедом.",
+      "type": "hero",
+      "attributes": {
+        "side": "trojans",
+        "status": "mortal",
+        "importance": "low"
+      }
+    },
+    {
+      "id": "talthybius",
+      "name": "Талфибий",
+      "description": "Глашатай ахейцев, посланник Агамемнона. Известен своей преданностью и дипломатическими миссиями.",
+      "type": "mortal",
+      "attributes": {
+        "side": "greeks",
+        "status": "mortal",
+        "importance": "low"
+      }
+    },
+    {
+      "id": "eumelus",
+      "name": "Эвмел",
+      "description": "Царь Фер, участник Троянской войны. Известен своими прекрасными конями, которые участвовали в состязаниях.",
+      "type": "hero",
+      "attributes": {
+        "side": "greeks",
+        "status": "mortal",
+        "importance": "low"
+      }
+    },
+    {
+      "id": "iphigenia",
+      "name": "Ифигения",
+      "description": "Дочь Агамемнона и Клитемнестры. Была принесена в жертву Артемиде, чтобы обеспечить попутный ветер ахейскому флоту.",
+      "type": "mortal",
+      "attributes": {
+        "side": "greeks",
+        "status": "mortal",
+        "importance": "medium"
+      }
+    },
+    {
+      "id": "penthesilea",
+      "name": "Пенфесилея",
+      "description": "Царица амазонок, пришедшая на помощь троянцам. Была убита Ахиллесом, который полюбил ее после смерти.",
+      "type": "hero",
+      "attributes": {
+        "side": "trojans",
+        "status": "mortal",
+        "importance": "medium"
+      }
+    },
+    {
+      "id": "memnon",
+      "name": "Мемнон",
+      "description": "Царь эфиопов, сын богини утренней зари Эос. Привел войско на помощь троянцам и был убит Ахиллесом.",
+      "type": "hero",
+      "attributes": {
+        "side": "trojans",
+        "status": "mortal",
+        "importance": "medium"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "source": "achilles",
+      "target": "hector",
+      "type": "enemy",
+      "weight": 0.9,
+      "description": "Заклятые враги, сражаются насмерть. Ахиллес убивает Гектора в поединке."
+    },
+    {
+      "source": "achilles",
+      "target": "patroclus",
+      "type": "family",
+      "weight": 1.0,
+      "description": "Близкие друзья, практически братья. Смерть Патрокла заставляет Ахиллеса вернуться к битве."
+    },
+    {
+      "source": "achilles",
+      "target": "agamemnon",
+      "type": "rival",
+      "weight": 0.8,
+      "description": "Конфликт из-за пленницы Брисеиды. Ахиллес отказывается сражаться из-за этой ссоры."
+    },
+    {
+      "source": "achilles",
+      "target": "briseis",
+      "type": "possession",
+      "weight": 0.7,
+      "description": "Брисеида была пленницей и возлюбленной Ахиллеса."
+    },
+    {
+      "source": "achilles",
+      "target": "ajax",
+      "type": "ally",
+      "weight": 0.6,
+      "description": "Друзья и соратники, вместе сражались против троянцев."
+    },
+    {
+      "source": "achilles",
+      "target": "penthesilea",
+      "type": "enemy",
+      "weight": 0.7,
+      "description": "Ахиллес убил Пенфесилею в бою, но был потрясен ее красотой после смерти."
+    },
+    {
+      "source": "achilles",
+      "target": "memnon",
+      "type": "enemy",
+      "weight": 0.8,
+      "description": "Смертельные враги, сражались в поединке, где Ахиллес одержал победу."
+    },
+    {
+      "source": "hector",
+      "target": "priam",
+      "type": "family",
+      "weight": 0.9,
+      "description": "Отец и сын. Приам выпрашивает у Ахиллеса тело Гектора для погребения."
+    },
+    {
+      "source": "hector",
+      "target": "paris",
+      "type": "family",
+      "weight": 0.7,
+      "description": "Братья. Гектор часто упрекает Париса за бездействие и причинённые беды."
+    },
+    {
+      "source": "hector",
+      "target": "hecuba",
+      "type": "family",
+      "weight": 0.8,
+      "description": "Мать и сын. Гекуба оплакивала смерть Гектора."
+    },
+    {
+      "source": "hector",
+      "target": "andromache",
+      "type": "family",
+      "weight": 0.9,
+      "description": "Муж и жена. Андромаха была преданной супругой Гектора."
+    },
+    {
+      "source": "hector",
+      "target": "ajax",
+      "type": "enemy",
+      "weight": 0.7,
+      "description": "Сражались в поединке, который закончился ничьей."
+    },
+    {
+      "source": "athena",
+      "target": "achilles",
+      "type": "ally",
+      "weight": 0.7,
+      "description": "Богиня помогает герою, возвращает ему копьё в битве с Гектором."
+    },
+    {
+      "source": "athena",
+      "target": "odysseus",
+      "type": "ally",
+      "weight": 0.8,
+      "description": "Афина покровительствует Одиссею, помогает ему своими советами."
+    },
+    {
+      "source": "athena",
+      "target": "diomedes",
+      "type": "ally",
+      "weight": 0.7,
+      "description": "Афина помогает Диомеду в бою, даёт ему силы ранить богов."
+    },
+    {
+      "source": "apollo",
+      "target": "hector",
+      "type": "ally",
+      "weight": 0.6,
+      "description": "Бог покровительствует герою, неоднократно спасает его в битвах."
+    },
+    {
+      "source": "apollo",
+      "target": "paris",
+      "type": "ally",
+      "weight": 0.5,
+      "description": "Аполлон направляет стрелу Париса, которая смертельно ранит Ахиллеса."
+    },
+    {
+      "source": "zeus",
+      "target": "achilles",
+      "type": "ally",
+      "weight": 0.5,
+      "description": "Зевс благоволит к Ахиллесу, исполняет просьбу Фетиды помочь троянцам."
+    },
+    {
+      "source": "zeus",
+      "target": "hector",
+      "type": "ally",
+      "weight": 0.4,
+      "description": "Зевс уважает Гектора, но не может нарушить весы судьбы."
+    },
+    {
+      "source": "zeus",
+      "target": "helen",
+      "type": "family",
+      "weight": 0.6,
+      "description": "Зевс - отец Елены (в образе лебедя)."
+    },
+    {
+      "source": "zeus",
+      "target": "sarpedon",
+      "type": "family",
+      "weight": 0.8,
+      "description": "Зевс - отец Сарпедона, оплакивал его смерть."
+    },
+    {
+      "source": "hera",
+      "target": "aphrodite",
+      "type": "rival",
+      "weight": 0.6,
+      "description": "Соперничество из-за яблока раздора, которое Парис присудил Афродите."
+    },
+    {
+      "source": "hera",
+      "target": "zeus",
+      "type": "family",
+      "weight": 0.8,
+      "description": "Муж и жена. Гера часто противостоит решениям Зевса, помогая ахейцам."
+    },
+    {
+      "source": "aphrodite",
+      "target": "paris",
+      "type": "ally",
+      "weight": 0.8,
+      "description": "Афродита помогает Парису, организует его побег с Еленой и защищает в битвах."
+    },
+    {
+      "source": "aphrodite",
+      "target": "aeneas",
+      "type": "family",
+      "weight": 0.9,
+      "description": "Афродита - мать Энея, спасает его в битве с Диомедом."
+    },
+    {
+      "source": "aphrodite",
+      "target": "ares",
+      "type": "lover",
+      "weight": 0.7,
+      "description": "Афродита и Арес были любовниками, что вызывало ревность Гефеста."
+    },
+    {
+      "source": "paris",
+      "target": "menelaus",
+      "type": "enemy",
+      "weight": 0.9,
+      "description": "Парис похитил Елену, жену Менелая, что стало причиной войны."
+    },
+    {
+      "source": "paris",
+      "target": "helen",
+      "type": "lover",
+      "weight": 0.8,
+      "description": "Парис и Елена - любовники, чья связь привела к Троянской войне."
+    },
+    {
+      "source": "odysseus",
+      "target": "achilles",
+      "type": "ally",
+      "weight": 0.5,
+      "description": "Союзники в Троянской войне, вместе сражаются против троянцев."
+    },
+    {
+      "source": "odysseus",
+      "target": "nestor",
+      "type": "ally",
+      "weight": 0.6,
+      "description": "Одиссей часто советовался с мудрым Нестором."
+    },
+    {
+      "source": "odysseus",
+      "target": "epeius",
+      "type": "creator",
+      "weight": 0.7,
+      "description": "Одиссей предложил идею Троянского коня, который построил Эпей."
+    },
+    {
+      "source": "poseidon",
+      "target": "achilles",
+      "type": "ally",
+      "weight": 0.4,
+      "description": "Посейдон поддерживает ахейцев и их героев в борьбе с троянцами."
+    },
+    {
+      "source": "hephaestus",
+      "target": "achilles",
+      "type": "creator",
+      "weight": 0.7,
+      "description": "Гефест выковал доспехи для Ахиллеса после гибели Патрокла."
+    },
+    {
+      "source": "artemis",
+      "target": "apollo",
+      "type": "family",
+      "weight": 0.9,
+      "description": "Брат и сестра, близнецы, дети Зевса и Лето."
+    },
+    {
+      "source": "artemis",
+      "target": "iphigenia",
+      "type": "curse",
+      "weight": 0.6,
+      "description": "Артемида потребовала жертвоприношение Ифигении, чтобы дать попутный ветер ахейцам."
+    },
+    {
+      "source": "diomedes",
+      "target": "aphrodite",
+      "type": "enemy",
+      "weight": 0.6,
+      "description": "Диомед ранил Афродиту в битве, когда та пыталась спасти Энея."
+    },
+    {
+      "source": "diomedes",
+      "target": "ares",
+      "type": "enemy",
+      "weight": 0.7,
+      "description": "Диомед ранил Ареса в битве с помощью Афины."
+    },
+    {
+      "source": "diomedes",
+      "target": "glaukos",
+      "type": "ally",
+      "weight": 0.5,
+      "description": "Диомед и Главк обменялись доспехами, обнаружив, что их деды были друзьями."
+    },
+    {
+      "source": "ares",
+      "target": "athena",
+      "type": "rival",
+      "weight": 0.7,
+      "description": "Боги войны, но Афина представляла мудрую стратегию, а Арес - слепую ярость."
+    },
+    {
+      "source": "cassandra",
+      "target": "apollo",
+      "type": "curse",
+      "weight": 0.8,
+      "description": "Аполлон наделил Кассандру даром пророчества, но когда она отвергла его, сделал так, что её предсказаниям никто не верил."
+    },
+    {
+      "source": "achilles",
+      "target": "thetis",
+      "type": "family",
+      "weight": 0.9,
+      "description": "Мать и сын. Фетида пыталась сделать Ахиллеса бессмертным."
+    },
+    {
+      "source": "sarpedon",
+      "target": "patroclus",
+      "type": "enemy",
+      "weight": 0.6,
+      "description": "Сарпедон погиб от руки Патрокла в битве."
+    },
+    {
+      "source": "sarpedon",
+      "target": "zeus",
+      "type": "family",
+      "weight": 0.8,
+      "description": "Сын Зевса и смертной женщины."
+    },
+    {
+      "source": "agamemnon",
+      "target": "iphigenia",
+      "type": "family",
+      "weight": 0.9,
+      "description": "Отец и дочь. Агамемнон принес Ифигению в жертву ради успеха похода."
+    },
+    {
+      "source": "agamemnon",
+      "target": "talthybius",
+      "type": "possession",
+      "weight": 0.6,
+      "description": "Талфибий был глашатаем и посланником Агамемнона."
+    },
+    {
+      "source": "ajax_lesser",
+      "target": "ajax",
+      "type": "ally",
+      "weight": 0.5,
+      "description": "Оба ахейских героя по имени Аякс, часто сражались вместе."
+    },
+    {
+      "source": "pandarus",
+      "target": "menelaus",
+      "type": "enemy",
+      "weight": 0.7,
+      "description": "Пандар нарушил перемирие, выстрелив в Менелая из лука."
+    },
+    {
+      "source": "eumelus",
+      "target": "achilles",
+      "type": "ally",
+      "weight": 0.4,
+      "description": "Эвмел участвовал в погребальных играх в честь Патрокла, устроенных Ахиллесом."
+    }
+  ],
+  "events": [
+    {
+      "id": "judgement_of_paris",
+      "name": "Суд Париса",
+      "description": "Парис присудил яблоко раздора Афродите, что привело к похищению Елены и началу войны",
+      "participants": ["paris", "aphrodite", "hera", "athena", "helen"],
+      "significance": "high"
+    },
+    {
+      "id": "wrath_of_achilles",
+      "name": "Гнев Ахиллеса",
+      "description": "Ахиллес отказывается от участия в битве после ссоры с Агамемноном из-за пленницы Брисеиды",
+      "participants": ["achilles", "agamemnon", "briseis"],
+      "significance": "high"
+    },
+    {
+      "id": "death_of_patroclus",
+      "name": "Гибель Патрокла",
+      "description": "Патрокл погибает от руки Гектора, надев доспехи Ахиллеса. Это переломный момент войны",
+      "participants": ["patroclus", "hector", "achilles", "zeus", "apollo"],
+      "significance": "highest"
+    },
+    {
+      "id": "duel_achilles_hector",
+      "name": "Поединок Ахиллеса и Гектора",
+      "description": "Решающая дуэль между величайшими героями противоборствующих сторон. Ахиллес убивает Гектора",
+      "participants": ["achilles", "hector", "athena", "apollo", "zeus"],
+      "significance": "highest"
+    },
+    {
+      "id": "armor_of_achilles",
+      "name": "Создание доспехов Ахиллеса",
+      "description": "Гефест выковывает новые доспехи для Ахиллеса после гибели Патрокла",
+      "participants": ["hephaestus", "thetis", "achilles"],
+      "significance": "medium"
+    },
+    {
+      "id": "feats_of_diomedes",
+      "name": "Подвиги Диомеда",
+      "description": "Диомед ранит богов Афродиту и Ареса в бою с помощью Афины",
+      "participants": ["diomedes", "athena", "aphrodite", "ares"],
+      "significance": "medium"
+    },
+    {
+      "id": "trojan_horse",
+      "name": "Троянский конь",
+      "description": "Одиссей предлагает хитроумный план с деревянным конём, который приводит к падению Трои",
+      "participants": ["odysseus", "athena", "poseidon", "epeius"],
+      "significance": "highest"
+    },
+    {
+      "id": "sacrifice_of_iphigenia",
+      "name": "Жертвоприношение Ифигении",
+      "description": "Агамемнон приносит в жертву свою дочь Ифигению, чтобы умилостивить Артемиду и получить попутный ветер",
+      "participants": ["agamemnon", "iphigenia", "artemis", "achilles"],
+      "significance": "high"
+    },
+    {
+      "id": "arrival_of_memnon",
+      "name": "Прибытие Мемнона",
+      "description": "Мемнон, царь эфиопов, приводит свои войска на помощь троянцам и сражается с Ахиллесом",
+      "participants": ["memnon", "achilles", "thetis", "eos"],
+      "significance": "medium"
+    },
+    {
+      "id": "penthesilea_arrival",
+      "name": "Прибытие Пенфесилеи",
+      "description": "Царица амазонок Пенфесилея прибывает на помощь троянцам и погибает в бою с Ахиллесом",
+      "participants": ["penthesilea", "achilles", "hector", "priam"],
+      "significance": "medium"
+    }
+  ]
+}
